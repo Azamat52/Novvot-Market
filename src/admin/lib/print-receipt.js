@@ -428,7 +428,7 @@ export function printReceipt() {
 
         pageStyle.textContent = `
           @page {
-            size: ${window.matchMedia("(pointer: fine)").matches ? "portrait" : `${PAPER_MM}mm ${heightMm}mm`};
+            size: ${PAPER_MM}mm ${heightMm}mm;
             page-orientation: upright;
             margin: 0;
           }
@@ -447,6 +447,11 @@ export function printReceipt() {
         // Ba'zi mobil brauzerlar afterprint
         // hodisasini yubormaydi.
         fallbackTimer = setTimeout(finish, 120000);
+
+        // Yangi sahifa o'lchami chop qilishdan oldin layoutga qo'llansin.
+        await new Promise((done) =>
+          win.requestAnimationFrame(() => win.requestAnimationFrame(done)),
+        );
 
         win.focus();
         win.print();
